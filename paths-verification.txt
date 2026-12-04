@@ -1,0 +1,4 @@
+Rim length 5: 24 rooted layouts, 2 nine-path witnesses
+Rim length 7: 360 rooted layouts, 40 nine-path witnesses
+Rim length 9: 1680 rooted layouts, 340 nine-path witnesses
+Verified 382 subdivisions

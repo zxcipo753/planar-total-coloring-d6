@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or its Lean 4 formalization, please cite it as below."
+title: "Total eight-coloring of planar graphs of maximum degree at most six"
+type: article
+version: "1.0.0"
+doi: "10.5281/zenodo.24830338"
+date-released: "2026-12-04"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+repository-code: "https://github.com/zxcipo753/planar-total-coloring-d6"
+keywords:
+  - "total coloring conjecture"
+  - "planar graphs"
+  - "maximum degree six"
+  - "partial edge coloring"
+  - "Kempe exchange"
+  - "independent transversal"
+  - "Lean 4"
+license: "MIT"

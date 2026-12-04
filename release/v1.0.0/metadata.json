@@ -1,0 +1,83 @@
+{
+  "title": "Total eight-coloring of planar graphs of maximum degree at most six",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-04",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      }
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "<p>We prove that every finite simple 4-colorable graph G with maximum degree &Delta;(G) &le; 6 and no subdivision of K<sub>3,3</sub> admits a proper total 8-coloring (&chi;''(G) &le; 8). By the Four Color Theorem and Kuratowski's theorem, every finite simple planar graph of maximum degree at most six is 8-total-colorable, settling the remaining open case (&Delta; = 6) and completing the Total Coloring Conjecture for all finite simple planar graphs.</p><p><strong>Proof architecture and formal verification.</strong> Rather than inducting on a deleted vertex or imposing local forbidden-cycle hypotheses, the proof works globally on G from a lexicographically maximal partial 6-edge-coloring minimizing the number of triangular selected alternating cycles. Reserving four protected colors reduces total 8-colorability to finding compatible protected marks on the odd alternating cycles of blanks, followed by subcubic residual line-graph list edge-coloring. Simultaneous preparation of long odd cycles before whole-component Kempe switching eliminates all triangular rims carrying a protected color. In an inclusion-minimal unmarkable subfamily, double-protected rims are pairwise vertex-disjoint and isolated double rims retain at least two link-free sites in each complementary hue. Local virtual matchings and at most two excluded single-option pairs per double rim encode all constraints into a single conserved-partition pin network over a subcubic conflict graph J satisfying 2|E| &le; 6N &minus; 18r on every induced union of parts, whence an F<sub>2</sub> chain-complex filling argument produces an independent transversal extending simultaneously to all double-rim variables. The main combinatorial theorem (<code>PlanarTotal.EightTotal.firstTarget</code> and <code>PlanarTotal.EightTotal.eightTotalOfFourColourable</code>) is formally verified end-to-end in Lean 4 (v4.35.0, Mathlib <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>) across 89 local modules and 198 audited declarations using only the standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) and independently replayed with <code>leanchecker</code> (source-set SHA-256 <code>d919686c5c4ad1996f12e2327993506e1f5aa9589d048f4af3f65c9f7a7c2391</code>). Three independent scope-audit modules (12 audited declarations, SHA-256 <code>8b0281266acf87d40922eb67ad96fa7909d3c163c273a2867530859254f12676</code>) verify equivalence with textbook total-graph 8-colorability, a kernel-replayed planarity adapter reduces genus-zero rotation-system maps to the published combinatorial hypermap Four Color Theorem, and standalone Python scripts independently verify all finite case tables and 382 five-spoke K<sub>3,3</sub>-subdivisions.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng conceived the research, set the objective of resolving the unconditional &Delta; &le; 6 planar Total Coloring Conjecture, and drove the mathematical strategy across every major turning point: halting fixed-radius local recoloring after discovering arbitrary-radius frozen obstructions, pivoting to lexicographically ranked partial 6-edge-colorings with four protected colors, proposing triangle-minimal schemes with simultaneous long-rim preparation prior to Kempe switching, and unifying genuine links, virtual matchings, and binary requests into a conserved-partition pin network over a subcubic conflict graph. Both authors audited the mathematical arguments, verified the Lean 4 theorem definitions and axiom boundaries, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex assisted with exploratory case analysis, constructed the fixed-radius obstruction witnesses, implemented the finite Python verifiers, drafted intermediate proof notes, and implemented the Lean 4 formalization and replay scripts; Google Gemini independently audited the mathematical proof and Lean 4 definitions, verified bibliographic provenance, designed Figure 1, and assisted with LaTeX manuscript preparation and typesetting.</p><p><a href=\"https://github.com/zxcipo753/planar-total-coloring-d6\">GitHub repository (manuscript, Lean 4 sources, and verifiers)</a>. Correspondence: qianpeng@student.unimelb.edu.au.</p>",
+  "publisher": "Zenodo",
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "version": "1.0.0",
+  "subjects": [
+    {
+      "subject": "total coloring conjecture"
+    },
+    {
+      "subject": "planar graphs"
+    },
+    {
+      "subject": "maximum degree six"
+    },
+    {
+      "subject": "partial edge coloring"
+    },
+    {
+      "subject": "Kempe exchange"
+    },
+    {
+      "subject": "independent transversal"
+    },
+    {
+      "subject": "Lean 4"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/planar-total-coloring-d6",
+      "relation_type": {
+        "id": "issupplementedby"
+      },
+      "resource_type": {
+        "id": "software"
+      },
+      "scheme": "url"
+    }
+  ]
+}
