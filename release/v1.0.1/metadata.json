@@ -1,0 +1,83 @@
+{
+  "title": "Total eight-coloring of planar graphs of maximum degree at most six",
+  "publication_date": "2026-12-04",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "identifier": "0009-0008-3096-1669",
+            "scheme": "orcid"
+          }
+        ]
+      }
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "identifier": "0009-0009-2486-2485",
+            "scheme": "orcid"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "<p>We prove that every finite simple 4-colorable graph <em>G</em> with maximum degree &Delta;(<em>G</em>) &le; 6 and no subdivision of <em>K</em><sub>3,3</sub> admits a proper total 8-coloring. By the Four Color Theorem and Kuratowski's theorem, every finite simple planar graph of maximum degree at most six satisfies &chi;&Prime;(<em>G</em>) &le; 8. Together with the previously settled cases &Delta; &le; 5 and &Delta; &ge; 7, this resolves the Total Coloring Conjecture for all finite simple planar graphs.</p><p>Rather than inducting on a deleted low-degree vertex, we work globally with an extremal partial 6-edge-coloring and reserve four colors as protected marks on the odd alternating cycles of uncolored edges. After eliminating protected triangles by simultaneous Kempe preparation, we reduce the remaining cycle constraints to an independent transversal problem in a subcubic conflict graph and solve it by an F<sub>2</sub> chain-complex filling argument.</p><p><strong>Version 1.0.1 notes.</strong> Streamlined exposition and abstract, corrected the trace-cancellation induction wording in Theorem 6.3 to match the formal proof, and refined the companion verification notes and AI disclosure. The theorem statements, Python verifiers, and Lean 4 proof sources are unchanged.</p><p><strong>Author contributions and use of AI.</strong> Both authors conceived the project, directed the research strategy and proof revisions, reviewed the mathematical arguments and theorem statements, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex was used to assist with proof exploration, case analysis, finite verification scripts, and the companion Lean 4 formalization; Google Gemini assisted with independent proof auditing, literature checks, and manuscript preparation.</p><p><a href=\"https://github.com/zxcipo753/planar-total-coloring-d6\">GitHub repository (manuscript, finite verifiers, and companion Lean 4 formalization)</a>. Correspondence: qianpeng@student.unimelb.edu.au.</p>",
+  "publisher": "Zenodo",
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "version": "1.0.1",
+  "subjects": [
+    {
+      "subject": "total coloring conjecture"
+    },
+    {
+      "subject": "planar graphs"
+    },
+    {
+      "subject": "maximum degree six"
+    },
+    {
+      "subject": "partial edge coloring"
+    },
+    {
+      "subject": "Kempe exchange"
+    },
+    {
+      "subject": "independent transversal"
+    },
+    {
+      "subject": "subcubic graphs"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/planar-total-coloring-d6",
+      "relation_type": {
+        "id": "issupplementedby"
+      },
+      "resource_type": {
+        "id": "software"
+      },
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,14 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
-\usepackage[margin=0.94in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{array,booktabs}
-\usepackage{xcolor}
-\usepackage{tikz}
 \usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
-\definecolor{inkblue}{RGB}{24,68,94}
-\definecolor{softbg}{RGB}{245,248,251}
-\usepackage[colorlinks=true,linkcolor=blue!42!black,citecolor=blue!42!black,urlcolor=blue!48!black]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Total eight-coloring of planar graphs of maximum degree at most six},
   pdfauthor={Peiwei Wu and Qian Peng},
@@ -41,9 +37,9 @@
 \maketitle
 
 \begin{abstract}
-We prove that every finite simple $4$-colorable graph $G$ with maximum degree $\Delta(G) \le 6$ and no subdivision of $K_{3,3}$ satisfies $\chi''(G) \le 8$. By the Four Color Theorem and Kuratowski's theorem, every finite simple planar graph of maximum degree at most six admits a proper total $8$-coloring. This resolves the sole remaining open case ($\Delta = 6$) and completes the Total Coloring Conjecture for all finite simple planar graphs.
+We prove that every finite simple $4$-colorable graph $G$ with maximum degree $\Delta(G) \le 6$ and no subdivision of $K_{3,3}$ admits a proper total $8$-coloring. By the Four Color Theorem and Kuratowski's theorem, every finite simple planar graph of maximum degree at most six satisfies $\chi''(G) \le 8$. Together with the previously settled cases $\Delta \le 5$ and $\Delta \ge 7$, this resolves the Total Coloring Conjecture for all finite simple planar graphs.
 
-Instead of inducting on a deleted low-degree vertex, the proof works globally on $G$ starting from a proper partial $6$-edge-coloring that maximizes, lexicographically, the number of colored edges and the six color-class sizes in order, and among such colorings minimizes the number of triangular selected alternating cycles. Reserving four edge colors as a protected palette reduces $8$-total-colorability to finding compatible placements of protected marks on the odd alternating cycles of uncolored edges, leaving a subcubic residual graph whose edges are colored from vertex-induced lists. Simultaneous preparation of long odd cycles followed by whole-component Kempe switching eliminates all triangular cycles carrying a protected color. In an inclusion-minimal unmarkable subfamily, every cycle has odd length at least five, double-protected cycles are pairwise vertex-disjoint, and isolated double-protected cycles retain at least two link-free sites in each complementary hue. Local virtual matchings and at most two excluded option pairs per double cycle encode all constraints into a single conserved-partition pin network over a subcubic conflict graph $J$ on single-cycle options. Every induced union of parts of $J$ satisfies $2|E| \le 6N - 18r$, whence an $\F_2$ chain-complex filling argument produces an independent transversal that extends simultaneously to all double-cycle variables. The main combinatorial theorem is formally verified end-to-end in Lean~4.
+Rather than inducting on a deleted low-degree vertex, we work globally with an extremal partial $6$-edge-coloring and reserve four colors as protected marks on the odd alternating cycles of uncolored edges. After eliminating protected triangles by simultaneous Kempe preparation, we reduce the remaining cycle constraints to an independent transversal problem in a subcubic conflict graph and solve it by an $\F_2$ chain-complex filling argument.
 \end{abstract}
 
 \smallskip
@@ -56,10 +52,9 @@ A \emph{proper total $k$-coloring} of a finite simple graph $G = (V,E)$ assigns 
 
 For planar graphs, every maximum degree other than six has long been settled. For all graphs (planar or not), the bound $\chi''(G) \le \Delta(G)+2$ holds when $\Delta(G) \le 3$ (Rosenfeld~\cite{Ros71}, Vijayaditya~\cite{Vij71}) and when $\Delta(G) \le 5$ (Kostochka~\cite{Kos96}). For planar graphs of higher maximum degree, Borodin~\cite{Bor89} established the conjecture for $\Delta(G) \ge 9$, the case $\Delta(G) = 8$ was proved in~\cite{Yap96}, and Sanders and Zhao~\cite{SZ99} settled $\Delta(G) = 7$ by proving $\chi''(G) \le 9$ for every planar graph with $\Delta(G) \le 7$. Thus $\Delta(G) = 6$ has remained the single unresolved case of the conjecture for planar graphs.
 
-Until now, total $8$-coloring results for planar graphs of maximum degree six required additional structural assumptions. Su, Fang, and Zhu~\cite{SFZ25} proved $\chi''(G) \le 8$ under the exclusion of three specific subgraphs (a mushroom, a tent, and a cone); Zhu, Zhou, and Xu~\cite{ZZX26} obtained total $7$-colorings when prescribed $4$-cycles are forbidden; and Zhu~\cite{Zhu26} proved $\chi''(G) \le 8$ for all maximal planar graphs with $\Delta(G) \le 6$. Because triangulating an arbitrary plane graph can raise its maximum degree above six, the maximal planar theorem does not imply the general planar case~\cite{Zhu26}. At the same time, standard vertex-deletion discharging meets a structural obstruction: for every integer $R \ge 1$, there exist $3$-connected edge-saturated planar graphs of maximum degree six with a unique vertex $v$ of degree four and a proper total $8$-coloring of $G-v$ admitting no extension that fixes all elements at distance greater than $R$ from~$v$ (any recoloring must alter at least $R+1$ exterior elements).
+Until now, total $8$-coloring results for planar graphs of maximum degree six required additional structural assumptions. Su, Fang, and Zhu~\cite{SFZ25} proved $\chi''(G) \le 8$ under the exclusion of three specific subgraphs (a mushroom, a tent, and a cone); Zhu, Zhou, and Xu~\cite{ZZX26} obtained total $7$-colorings when prescribed $4$-cycles are forbidden; and Zhu~\cite{Zhu26} proved $\chi''(G) \le 8$ for all maximal planar graphs with $\Delta(G) \le 6$. Because triangulating an arbitrary plane graph can raise its maximum degree above six, the maximal planar theorem does not imply the general planar case~\cite{Zhu26}.
 
-\paragraph{Main result.}
-We avoid vertex-deletion induction altogether and treat $G$ globally. Planarity enters only through $4$-colorability and the exclusion of a $K_{3,3}$-subdivision.
+In this paper we avoid vertex-deletion induction altogether and treat $G$ globally. Planarity enters only through $4$-colorability and the exclusion of a $K_{3,3}$-subdivision.
 
 \begin{theorem}\label{thm:main}
 Let $G$ be a finite simple graph with $\Delta(G) \le 6$. If $G$ is $4$-colorable and contains no subdivision of $K_{3,3}$, then $\chi''(G) \le 8$.
@@ -71,42 +66,7 @@ Every $4$-colorable graph is $K_5$-free. Applying the Four Color Theorem~\cite{R
 Every finite simple planar graph $G$ with $\Delta(G) \le 6$ satisfies $\chi''(G) \le 8$. Together with the known cases $\Delta \le 5$ and $\Delta \ge 7$, every finite simple planar graph satisfies the Total Coloring Conjecture.
 \end{corollary}
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=0.94cm, y=1.12cm, >=stealth,
-  box/.style={draw=inkblue!75, fill=softbg, rounded corners=2.5pt, align=center,
-              font=\footnotesize, inner xsep=5pt, inner ysep=4.5pt, line width=0.65pt, minimum width=4.4cm},
-  midbox/.style={draw=inkblue!90, fill=white, rounded corners=2.5pt, align=center,
-              font=\footnotesize\bfseries, inner xsep=6pt, inner ysep=5pt, line width=0.85pt, minimum width=5.6cm},
-  arr/.style={->, draw=inkblue!80, line width=0.75pt},
-  lbl/.style={font=\scriptsize, text=black!85, align=center}
-]
-  \node[box] (ext) at (-4.9, 2.75) {Ranked partial $6$-edge-coloring\\minimizing triangular rims (\S\ref{sec:marks}--\S\ref{sec:triangles})};
-  \node[box] (tri) at (4.9, 2.75) {All protected rims have length $\ge 5$\\(no $K_5$, no $K_{3,3}$-subdivision, Thm.~\ref{thm:notri})};
-  \node[midbox] (min) at (0, 0.9) {Minimal unmarkable subfamily $\mathcal{A}$\\(doubles pairwise disjoint, $\ge 2$ free sites per hue, \S\ref{sec:links}--\S\ref{sec:doubles})};
-  \node[box] (pin) at (-4.9, -1.1) {Virtual matchings \& $\le 2$ exclusions\\+ unified pin-trace network (\S\ref{sec:doubles}--\S\ref{sec:network})};
-  \node[box] (trans) at (4.9, -1.1) {Subcubic conflict graph $J$\\$2|E| \le 6N-18r \implies$ transversal (\S\ref{sec:transversal})};
-  \node[midbox] (done) at (0, -2.95) {Compatible protected marks on full family\\$\implies$ subcubic residual list edge-coloring $\implies$ $\chi''(G) \le 8$ (Prop.~\ref{prop:sufficiency})};
-
-  \draw[arr] (ext.east) -- node[lbl, above=3pt]{prepare long rims\\+ Kempe switch} (tri.west);
-  \draw[arr] (ext.south) -- node[lbl, left=8pt, yshift=3pt]{selected odd\\rims \& links} (min.north west);
-  \draw[arr] (tri.south) -- node[lbl, right=8pt, yshift=3pt]{contact spacing\\\& concentration} (min.north east);
-  \draw[arr] (min.south west) -- node[lbl, left=8pt, yshift=-2pt]{pentagons \&\\$6$-site windows} (pin.north);
-  \draw[arr] (min.south east) -- node[lbl, right=8pt, yshift=-2pt]{$\F_2$ chain filling\\(Thm.~\ref{thm:transversal})} (trans.north);
-  \draw[arr] (trans.west) -- node[lbl, above=3pt]{activates $D(I) \subseteq E$} (pin.east);
-  \draw[arr] (pin.south) -- node[lbl, left=8pt, yshift=4pt]{simultaneous\\$2$-SAT solution} (done.north west);
-  \draw[arr] (trans.south) -- node[lbl, right=8pt, yshift=4pt]{contradicts\\minimality of $\mathcal{A}$} (done.north east);
-\end{tikzpicture}
-\caption{Structure of the proof of Theorem~\ref{thm:main}. Planarity is used only through $4$-colorability (in Proposition~\ref{prop:sufficiency} and to exclude $K_5$) and the exclusion of a $K_{3,3}$-subdivision (in Lemmas~\ref{lem:longgap} and~\ref{lem:annulus}).}
-\label{fig:architecture}
-\end{figure}
-
-\paragraph{Strategy.}
-Figure~\ref{fig:architecture} outlines the argument. Fix a proper partial $6$-edge-coloring $C$ of $G$ maximizing, lexicographically, the number of colored edges and the six color-class sizes $|E_1|,\dots,|E_6|$. Every uncolored edge (blank) determines an odd alternating cycle (rim) on which the blank can be rotated freely. Designating $S = \{1,2,3,4\}$ as the \emph{protected} colors, Section~\ref{sec:marks} shows that any choice of simultaneous rotations placing at most one protected missing color at each vertex and keeping each protected color class independent extends to a proper total $8$-coloring via a $4$-vertex-coloring and subcubic line-graph list edge-coloring (Proposition~\ref{prop:sufficiency}).
-
-Three obstacles block a naive choice of rotations: short triangular rims, double-protected rims that need two consecutive compatible sites, and global interactions across many rims. Section~\ref{sec:triangles} minimizes the number of triangular rims among ranked maxima and eliminates every triangular rim carrying a protected color (Theorem~\ref{thm:notri}): before choosing an escaping Kempe component, every longer rim sharing one active color is rotated onto a site whose two cyclic neighbors are nonadjacent (guaranteed by Lemma~\ref{lem:longgap}), so the subsequent whole-component switch cannot create a new triangle.
-
-Section~\ref{sec:links} analyzes the geometry of genuine links between rims sharing a protected color---their priority $h < a$, distance-three contact spacing, concentration of a nearly full link channel onto a single equal-palette target, and the $K_{3,3}$-based five-link annulus bound---and proves that in an inclusion-minimal unmarkable subfamily $\mathcal{A}$, double-protected rims are pairwise vertex-disjoint (Proposition~\ref{prop:disjoint-doubles}). Section~\ref{sec:doubles} proves that isolated double rims in $\mathcal{A}$ retain at least two link-free sites in each complementary hue and reduces every double rim to local virtual matchings plus at most two excluded pairs of single-rim options (Theorem~\ref{thm:two-exclusions}). Section~\ref{sec:network} combines all genuine links, virtual matchings, and binary disjunction requests into a single four-pin matching with a conserved bipartition invariant; its alternating traces define a conflict graph $J$ on single-rim options such that every independent transversal of $J$ extends to a simultaneous Boolean solution (Theorem~\ref{thm:solve-network}). Section~\ref{sec:transversal} proves $\Delta(J) \le 3$ and the union density bound $2|E| \le 6N - 18r$, derives an independent transversal directly via an $\F_2$ chain-complex filling induction (Theorem~\ref{thm:transversal}), and closes Theorem~\ref{thm:main}. Section~\ref{sec:verification} records the standalone Python verification and the Lean~4 formalization.
+The proof proceeds in six stages. Section~\ref{sec:marks} introduces ranked maximal partial $6$-edge-colorings and shows that compatible rotations of the associated odd alternating cycles (rims), placing at most one protected color from $S = \{1,2,3,4\}$ per vertex and keeping each protected color class independent, extend to a proper total $8$-coloring via a $4$-vertex-coloring and list edge-coloring of a subcubic residual graph (Proposition~\ref{prop:sufficiency}). Section~\ref{sec:triangles} minimizes the number of triangular rims among ranked maxima and eliminates every protected triangular rim by preparing longer rims before switching an escaping Kempe component (Theorem~\ref{thm:notri}). Section~\ref{sec:links} analyzes the geometry of genuine links between rims sharing a protected color and shows that in an inclusion-minimal unmarkable subfamily $\mathcal{A}$, double-protected rims are pairwise vertex-disjoint (Proposition~\ref{prop:disjoint-doubles}). Section~\ref{sec:doubles} reduces every double rim in $\mathcal{A}$ to local virtual constraints on free sites together with at most two forbidden pairs of single-rim options (Theorem~\ref{thm:two-exclusions}). Section~\ref{sec:network} assembles all genuine links, virtual matchings, and disjunction requests into a single four-pin matching whose traces define a conflict graph $J$ on single-rim options, showing that every independent transversal of $J$ extends to a compatible placement on $\mathcal{A}$ (Theorem~\ref{thm:solve-network}). Finally, Section~\ref{sec:transversal} proves $\Delta(J) \le 3$ and the union density bound $2|E| \le 6N - 18r$, constructs an independent transversal by an $\F_2$ chain-complex filling induction (Theorem~\ref{thm:transversal}), and completes the proof of Theorem~\ref{thm:main}.
 
 \section{Extremal partial six-edge-colorings and protected marks}\label{sec:marks}
 
@@ -249,10 +209,6 @@ Compare triangle counts across all blanks:
 Hence $\tau(C_3,\mu_3) \le \tau(C_2,\mu_2) - 1$, contradicting minimality. Therefore $P(T) = \{5,6\}$.
 \end{proof}
 
-\begin{remark}[Local placement on isolated triangles]\label{rem:tri-direct}
-Independently of Theorem~\ref{thm:notri}, the concentration and aligned-spoke lemmas of Section~\ref{sec:links} (valid for all odd rim lengths $\ge 3$) show that against fixed compatible marks on all other cycles, every double-protected isolated triangle retains at least two valid ordered placements, while a single-protected triangle can be blocked at all three sites only if its protected color is~$4$ and its three sites receive blocking links in colors $1,2,3$. Theorem~\ref{thm:notri} eliminates all protected triangles globally, including that fourth-color pattern.
-\end{remark}
-
 \section{Genuine links, contact geometry, and disjointness of doubles}\label{sec:links}
 
 Fix a triangle-minimal ranked scheme $(C,\mu)$ on $G$ and its complete family $\mathcal{F}$ of selected cycles. Below we work with subfamilies $\mathcal{A} \subseteq \mathcal{F}$ of protected cycles (each of odd length $\ge 5$ by Theorem~\ref{thm:notri}), keeping $G$, $C$, and all cycles of $\mathcal{F}$ available for extremal comparisons.
@@ -373,7 +329,7 @@ By Proposition~\ref{prop:disjoint-doubles}, $D$ meets no other double in $\mathc
 Proposition~\ref{prop:two-free} supplies two distinct sites genuinely free in $h$ and two genuinely free in $k$ (the pairs may overlap). Place a disjunction request for $p$ in hue $h$ on the first pair and for $q$ in hue $k$ on the second pair, with zero exclusions. Any satisfying labeling uses both $p$ and $q$, forcing an opposite-labeled edge on $D$, and all sites are unoccupied.
 
 \smallskip\noindent\emph{Case 2: $|V(D)| = 5$ and $D$ meets at least one single.}
-By Lemma~\ref{lem:contact-spacing}(2), two distinct singles of the same hue cannot meet a $5$-cycle (distance $\ge 3$ is impossible), so all $h$-contacts lie on one single (site set $X \subseteq V(D)$) and all $k$-contacts lie on one single (site set $Y \subseteq V(D)$), with $X \cup Y \ne \varnothing$. Every site of $N[X]$ is free in $h$ and every site of $N[Y]$ is free in $k$. Exhaustive verification across all $2^{10}-1 = 1{,}023$ nonempty masks $(X,Y)$ (\texttt{verify\_marking.py} and \texttt{Pentagon.lean}) produces a matching $M_h$ on $N[X]$, a matching $M_k$ on $N[Y]$, and at most two forbidden pairs $(x,y) \in X \times Y$ ($892$ masks need $0$ exclusions, $130$ need $1$, and $1$ needs $2$) guaranteeing an unoccupied opposite-labeled rim edge for every obeying labeling and every occupancy using at most one site from $X$ and one from $Y$.
+By Lemma~\ref{lem:contact-spacing}(2), two distinct singles of the same hue cannot meet a $5$-cycle (distance $\ge 3$ is impossible), so all $h$-contacts lie on one single (site set $X \subseteq V(D)$) and all $k$-contacts lie on one single (site set $Y \subseteq V(D)$), with $X \cup Y \ne \varnothing$. Every site of $N[X]$ is free in $h$ and every site of $N[Y]$ is free in $k$. Exhaustive verification across all $2^{10}-1 = 1{,}023$ nonempty masks $(X,Y)$ (Table~\ref{tab:finite}) produces a matching $M_h$ on $N[X]$, a matching $M_k$ on $N[Y]$, and at most two forbidden pairs $(x,y) \in X \times Y$ ($892$ masks need $0$ exclusions, $130$ need $1$, and $1$ needs $2$) guaranteeing an unoccupied opposite-labeled rim edge for every obeying labeling and every occupancy using at most one site from $X$ and one from $Y$.
 
 \smallskip\noindent\emph{Case 3: $|V(D)| \ge 7$, $D$ meets at least one single, and $D$ has two consecutive uncontacted sites.}
 If $D$ has a single contacted site $x$ (say in hue $c$), its cyclic neighbors $x^-, x^+$ are distinct and free in $c$; a single virtual edge $x^-x^+$ of hue $c$ (zero exclusions) forces an opposite-labeled edge along the unoccupied path avoiding $x$. Otherwise take a maximal uncontacted run of length $\ge 2$ bounded by distinct contacted sites $x, y$, with distinct interior ends $x'$ (adjacent to $x$) and $y'$ (adjacent to $y$). If $x$ and $y$ share a contact hue $c$, a virtual edge $x'y'$ of hue $c$ (zero exclusions) forces an opposite-labeled edge inside the unoccupied run. If $x$ and $y$ share no contact hue, say $x$ is contacted only in $h$ and $y$ only in $k$, put virtual edges $xx'$ (hue $h$) and $yy'$ (hue $k$) and forbid the single pair consisting of the $h$-option at $x$ and the $k$-option at $y$; at least one of $xx', yy'$ is unoccupied and opposite-labeled.
@@ -381,12 +337,12 @@ If $D$ has a single contacted site $x$ (say in hue $c$), its cyclic neighbors $x
 \smallskip\noindent\emph{Case 4: $|V(D)| \ge 7$ and no two consecutive sites of $D$ are uncontacted.}
 Encode each site's contact hues in $\{h,k\}$ by $0,1,2,3$ (neither, $h$ only, $k$ only, both). Inside any contiguous $6$-site window $(w_0,\dots,w_5)$ on $D$, occurrences of the same hue at distance $1$ or $2$ belong to the same real single by Lemma~\ref{lem:contact-spacing}(2); generating an equivalence relation inside the window defines \emph{local groups}, and every real occupancy occupies at most one site per local group. Because no two consecutive entries are $0$, every rim edge of the window has a contacted end and can take a virtual inequality in a contact hue of that end; any matching $M$ of the five window rim edges yields valid vertex-disjoint virtual constraints on free sites.
 
-A \emph{window certificate} pairs such a matching $M$ with at most two forbidden pairs of local options so that every valid local-group occupancy avoiding those pairs leaves a matching edge unoccupied. Exhaustive checking (\texttt{verify\_marking.py} and \texttt{DenseWindow.lean}) over all $3{,}105$ length-$6$ words over $\{0,1,2,3\}$ without adjacent zeros shows that $3{,}049$ admit a direct certificate ($1{,}937$ with $0$ exclusions, $736$ with $1$, $376$ with $2$) and $56$ do not. Extending the $56$ uncertified words symbol by symbol yields counts $[56, 48, 18, 0]$ for runs of $1,2,3,4$ consecutive uncertified windows (Table~\ref{tab:finite}). Hence every dense cyclic contact word of odd length $\ge 7$ contains a certified $6$-site window (even at length $7$, its six sites are distinct and only its own matching is used). Transferring its matching and at most two forbidden pairs---dropping any pair whose two options lie on the same real single---completes the proof.
+A \emph{window certificate} pairs such a matching $M$ with at most two forbidden pairs of local options so that every valid local-group occupancy avoiding those pairs leaves a matching edge unoccupied. Exhaustive verification over all $3{,}105$ length-$6$ words over $\{0,1,2,3\}$ without adjacent zeros (Table~\ref{tab:finite}) shows that $3{,}049$ admit a direct certificate ($1{,}937$ with $0$ exclusions, $736$ with $1$, $376$ with $2$) and $56$ do not. Extending the $56$ uncertified words symbol by symbol yields counts $[56, 48, 18, 0]$ for runs of $1,2,3,4$ consecutive uncertified windows. Hence every dense cyclic contact word of odd length $\ge 7$ contains a certified $6$-site window (even at length $7$, its six sites are distinct and only its own matching is used). Transferring its matching and at most two forbidden pairs---dropping any pair whose two options lie on the same real single---completes the proof.
 \end{proof}
 
 \begin{table}[htbp]
 \centering
-\caption{Finite exhaustive certificates verified independently in Python (\texttt{verify\_marking.py}) and inside Lean~4.}
+\caption{Summary of the finite case checks used in Cases~2 and~4 of Theorem~\ref{thm:two-exclusions}, verified by the companion script \texttt{verify\_marking.py}.}
 \label{tab:finite}
 \smallskip
 \begin{tabular}{@{}l r l@{}}
@@ -396,8 +352,6 @@ Finite verification domain & Cases checked & Certified outcome \\
 Pentagon contact masks ($2^{10}-1$) & $1{,}023$ & Exclusions needed: $892$ ($0$), $130$ ($1$), $1$ ($2$) \\
 Dense $6$-site windows (no $00$) & $3{,}105$ & $3{,}049$ certified: $1{,}937$ ($0$), $736$ ($1$), $376$ ($2$) \\
 Consecutive uncertified $6$-windows & runs $1$--$4$ & Counts $[56, 48, 18, 0]$ (max run length $3$) \\
-Saturated-channel automaton & $300$ states & $0$ closed failures (all odd lengths $\ge 5$) \\
-Five-link permutations ($5!$) & $120$ & $10$ dihedral; $110$ explicit $K_{3,3}$-subdivisions \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -467,11 +421,12 @@ Every independent transversal $I$ of $J$ extends to a Boolean assignment satisfy
 \end{theorem}
 
 \begin{proof}
-We first prove by induction on length that every implication walk $l_0 \to \dots \to l_m$ in $D(I)$ satisfies either $l_0 = l_m$ or admits a trace in $E$ from a pin of $l_0$ to a pin of $l_m^*$. The cases $m \le 1$ are immediate. Suppose $l_0 \to \dots \to l_{m-1}$ yields a trace ending at a pin $q$ of $l_{m-1}^*$, and $l_{m-1} \to l_m$ is given by a live edge $\{r,s\} \in D(I)$ with $r$ a pin of $l_{m-1}$ and $s$ a pin of $l_m^*$. Since $q$ and $r$ lie on the same variable with opposite values:
+We first prove by induction on $m$ that every implication walk $l_0 \to \dots \to l_m$ in $D(I)$ satisfies either $l_0 = l_m$ or admits a trace in $D(I)$ from a pin of $l_0$ to a pin of $l_m^*$. The case $m = 0$ is immediate. For $m \ge 1$, suppose the claim holds for $l_0 \to \dots \to l_{m-1}$, and let the final implication $l_{m-1} \to l_m$ arise from a live edge $\{r,s\} \in D(I)$, where $r$ is a pin of $l_{m-1}$ and $s$ is a pin of $l_m^*$. If $l_0 = l_{m-1}$, then the single edge $\{r,s\}$ is a trace in $D(I)$ from a pin of $l_0$ to a pin of $l_m^*$. Otherwise, let $\gamma$ be a trace in $D(I)$ from a pin $p_0$ of $l_0$ to a pin $q$ of $l_{m-1}^*$. Since $q$ and $r$ lie on the same variable with opposite values:
 \begin{itemize}
-  \item If $q$ and $r$ have opposite positions, appending the turn $(q,r)$ and edge $(r,s)$ extends the trace to $s$.
-  \item If $q$ and $r$ share a position, the last edge $\{p',q\} \in D(I)$ of the trace and $\{r,s\} \in D(I)$ are live edges on the two values at that variable and position. By Lemma~\ref{lem:live-pair}, $p'$ and $s$ share a variable and position; since $E$ is a matching and $q \ne r$, they have opposite values, so $l_{m-2} = l_m$ (the last two implications cancel). Removing the last edge (and preceding turn, if the trace had length $> 1$) yields either $l_0 = l_m$ or a shorter trace to $l_m^*$.
+  \item If $q$ and $r$ have opposite positions, appending the internal turn $(q,r)$ and the live edge $\{r,s\}$ extends $\gamma$ to a trace in $D(I)$ from $p_0$ to $s$.
+  \item If $q$ and $r$ share a position, let $\{p',q\} \in D(I)$ be the last edge of $\gamma$. By Lemma~\ref{lem:live-pair}, $p'$ and $s$ share a variable and position; since $E$ is a matching and $q \ne r$, they have opposite values. If $\gamma$ consists of the single edge $\{p',q\}$, then $p' = p_0$ has literal $l_0$, so $l_m^* = l_0^*$ and hence $l_0 = l_m$. Otherwise, $\gamma$ ends with an internal turn $(z,p')$ followed by $\{p',q\}$; because internal turns flip both position and value, $z$ has the same variable and value as $s$ and is therefore a pin of $l_m^*$, so the prefix of $\gamma$ ending at $z$ is a trace in $D(I)$ from $p_0$ to a pin of $l_m^*$.
 \end{itemize}
+Since $D(I) \subseteq E$, every trace in $D(I)$ is also a trace in $E$.
 
 Two consequences follow:
 \begin{enumerate}
@@ -484,7 +439,7 @@ Extend $A_0$ variable by variable while preserving the invariant that no member 
 Assign each single $U \in \mathcal{S}$ its mark at $x_U$. On each double $D \in \mathcal{D}$, the binary labeling obeys the auxiliary constraints and $I$ respects~(C1) and~(C2), so Theorem~\ref{thm:two-exclusions} provides an unoccupied rim edge $xy \in E(D)$ with opposite labels carrying the two marks of $D$. Condition~(M1) holds by~(C1), unoccupiedness of double edges, and Proposition~\ref{prop:disjoint-doubles}. For~(M2), any edge $uv \in E(G)$ joining two vertices marked with the same protected color $a \in S$ is a genuine link of some hue $h < a$ (Lemma~\ref{lem:link-priority}); since each endpoint is marked either by its occupying single or (if unoccupied) by its double, the corresponding genuine-link edge between their $(h,a)$ pins is live in $D(I)$ and forbids both marks simultaneously. Hence $\mathcal{A}$ admits a compatible placement.
 \end{proof}
 
-\section{Subcubic density, chain-complex filling, and proof of Theorem~\ref{thm:main}}\label{sec:transversal}
+\section{Subcubic density, chain filling, and proof of Theorem~\ref{thm:main}}\label{sec:transversal}
 
 \begin{lemma}[Maximum degree at most three]\label{lem:delta3}
 The conflict graph $J$ satisfies $\Delta(J) \le 3$.
@@ -558,7 +513,7 @@ cancels $\{x,y\} * c$ over $\F_2$; because faces of $d$ avoid $T$, both $\{x\} *
 \end{proof}
 
 \begin{remark}
-When every part has size at least~$5$, Theorem~\ref{thm:transversal} can also be deduced from Haxell and Wdowinski~\cite[Theorems~7, 8, and~14]{HW23}; the chain argument above is self-contained and directly formalized in Lean~4.
+When every part has size at least~$5$, Theorem~\ref{thm:transversal} can also be deduced from Haxell and Wdowinski~\cite[Theorems~7, 8, and~14]{HW23}; the $\F_2$ chain-complex argument above is self-contained and yields the transversal directly.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:planar}]
@@ -566,37 +521,16 @@ Let $G$ be a finite simple $4$-colorable graph with $\Delta(G) \le 6$ containing
 
 If $\mathcal{F}$ had no compatible placement satisfying~(M1)--(M2), let $\mathcal{A} \subseteq \mathcal{F}$ be an inclusion-minimal unmarkable subfamily. Every member of $\mathcal{A}$ is protected (length $\ge 5$), and by Proposition~\ref{prop:disjoint-doubles} doubles in $\mathcal{A}$ are pairwise vertex-disjoint. Applying Theorem~\ref{thm:two-exclusions} to each double yields the pin network and conflict graph $J$ on the single options $\mathcal{S} \subseteq \mathcal{A}$ of Section~\ref{sec:network}. By Lemma~\ref{lem:delta3} and Proposition~\ref{prop:density}, $\Delta(J) \le 3$ and $P(J_{\mathcal{B}}) \ge 9|\mathcal{B}|$ for every nonempty $\mathcal{B} \subseteq \mathcal{S}$. Thus $J$ admits an independent transversal $I$ (trivially if $\mathcal{S} = \varnothing$, and by Theorem~\ref{thm:transversal} otherwise). By Theorem~\ref{thm:solve-network}, $I$ extends to a compatible placement on $\mathcal{A}$, contradicting minimality.
 
-Hence $\mathcal{F}$ admits a compatible placement, and Proposition~\ref{prop:sufficiency} produces a proper total $8$-coloring of $G$, proving Theorem~\ref{thm:main}. Corollary~\ref{cor:planar} follows immediately from Theorem~\ref{thm:main}, the Four Color Theorem~\cite{RSST97}, Kuratowski's theorem~\cite{Kur30}, and the settled cases $\Delta \le 5$~\cite{Kos96}, $\Delta = 7$~\cite{SZ99}, and $\Delta \ge 8$~\cite{Bor89,Yap96}.
+Hence $\mathcal{F}$ admits a compatible placement, and Proposition~\ref{prop:sufficiency} produces a proper total $8$-coloring of $G$, proving Theorem~\ref{thm:main}. Corollary~\ref{cor:planar} follows immediately from Theorem~\ref{thm:main}, the Four Color Theorem~\cite{RSST97}, Kuratowski's theorem~\cite{Kur30}, and the settled cases $\Delta \le 5$~\cite{Kos96}, $\Delta = 7$~\cite{SZ99}, and \mbox{$\Delta \ge 8$}~\cite{Bor89,Yap96}.
 \end{proof}
 
-\section{Formal verification and companion artifacts}\label{sec:verification}
+\section*{Companion files}
 
-% === FINAL_LEAN_STATS ===
-Theorem~\ref{thm:main} is formally verified end-to-end in Lean~4 (Lean \texttt{4.35.0}, pinned to Mathlib commit \texttt{56a00585\allowbreak 5ea17e0b\allowbreak 0958f73e\allowbreak c801ae14\allowbreak 0b0a1679}) via the top-level declarations \texttt{PlanarTotal.\allowbreak EightTotal.\allowbreak firstTarget} and \texttt{PlanarTotal.\allowbreak EightTotal.\allowbreak eightTotalOfFourColourable}:
-\begin{quote}\small\ttfamily
-theorem eightTotalOfFourColourable \{V : Type*\} [Finite V]\\
-\quad (G : SimpleGraph V) (degree : $\forall$ v, (G.neighborSet v).ncard $\le$ 6)\\
-\quad (four : G.Colorable 4) (no33 : $\neg$Nonempty (K33Subdivision G)) :\\
-\quad Nonempty (TotalColouring G (Fin 8))
-\end{quote}
-Here \texttt{TotalColouring G (Fin 8)} packages Mathlib's standard vertex coloring \texttt{G.Coloring (Fin 8)}, line-graph edge coloring \texttt{G.lineGraph.Coloring (Fin 8)}, and vertex-edge non-conflict condition \texttt{v $\in$ e.val $\to$ vertex v $\ne$ edge e}; \texttt{K33Subdivision G} is the exact nine-path topological subdivision of $K_{3,3}$ with six distinct branch vertices and pairwise internally disjoint simple paths.
+The standalone Python script \texttt{verify\_marking.py} checking the finite cases in Table~\ref{tab:finite}, together with a companion Lean~4 formalization of Theorem~\ref{thm:main}, is archived at \url{https://github.com/zxcipo753/planar-total-coloring-d6} and \url{https://doi.org/10.5281/zenodo.24830337}.
 
-The verification runner \texttt{verify\_lean.py} builds a frozen source snapshot of all $89$ local Lean modules, audits $198$ exported declarations with \texttt{\#print axioms} (permitting only \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.sound}, and rejecting \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, and \texttt{native\_decide}), and replays all $89$ modules independently through \texttt{leanchecker}. Three independent scope-audit modules in \nolinkurl{Closure/Audit/} ($12$ audited declarations) pass \texttt{leanchecker} against the exact frozen proof and formally prove equivalence with the textbook total-graph $8$-coloring definition (\texttt{targetIffTextbook} and \texttt{eightOnTotal\allowbreak Graph}). All finite case tables (Table~\ref{tab:finite}) and all $382$ five-spoke $K_{3,3}$-subdivision layouts are additionally verified by the Python standard-library scripts \nolinkurl{verify_marking.py} and \nolinkurl{Closure/verify_paths.py}.
+\section*{Author contributions and use of AI}
 
-A companion planarity adapter in \texttt{planarity/} (\texttt{PlaneRotation.lean} and \texttt{EightFromMaps.lean}, kernel-replayed in \nolinkurl{planarity/transfer-verification.txt}) connects our main theorem to finite simple graphs with a genus-zero combinatorial rotation system: it formalizes $K_{3,3}$-subdivision exclusion (via \texttt{UtilityMinor.\allowbreak branchSets} and an upstream minor-exclusion library) and reduces total $8$-colorability of genus-zero maps solely to the published combinatorial hypermap Four Color Theorem, matching Corollary~\ref{cor:planar}. The pinned source-set SHA-256 digests archived with this release are:
-\begin{itemize}
-  \item \emph{Core proof ($89$ modules, $198$ declarations; \nolinkurl{lean-verification.txt}):}\\
-  \small\texttt{d919686c5c4ad1996f12e2327993506e1f5aa9589d048f4af3f65c9f7a7c2391}
-  \item \emph{Scope audit ($3$ modules, $12$ declarations; \nolinkurl{Closure/Audit/verification.txt}):}\\
-  \small\texttt{8b0281266acf87d40922eb67ad96fa7909d3c163c273a2867530859254f12676}
-\end{itemize}
-% === END_FINAL_LEAN_STATS ===
-
-\section{Author contributions and use of AI}\label{sec:contributions}
-
-Peiwei Wu and Qian Peng conceived this research, formulated the objective of resolving the unconditional $\Delta \le 6$ case of the planar Total Coloring Conjecture, and drove the mathematical strategy across every major turning point of the proof. When initial discharging and fixed-radius local-recoloring attacks around degree-$4$ and degree-$5$ vertices encountered arbitrary-radius frozen obstructions (showing that local extensions with fixed exteriors cannot settle the general problem), the authors halted the local-recoloring line and pivoted to global lexicographically ranked partial $6$-edge-colorings with four protected colors. As subsequent bottlenecks arose---first from protected triangular defects (including triangles linked to sites $0,3,6$ of a $9$-cycle and fourth-color single triangles), and then from coordinating single-rim and double-rim choices simultaneously---the authors proposed minimizing triangular defects with simultaneous long-rim preparation prior to Kempe switching, and unifying genuine links, virtual matchings, and binary disjunction requests inside a single conserved-partition pin network over a subcubic conflict graph. Both authors audited the mathematical arguments, independently verified the formal Lean~4 definitions and axiom boundaries against the intended theorems, and take full responsibility for the paper.
-
-Under the authors' direction, OpenAI Codex assisted with exploratory case analysis, constructed the fixed-radius obstruction witnesses, implemented the finite standard-library verifiers (\texttt{verify\_marking.py} and the five-link $K_{3,3}$-subdivision checker), drafted intermediate proof notes, and implemented the Lean~4 formalization and kernel replay scripts. Google Gemini independently audited the mathematical proof and Lean~4 theorem definitions, verified bibliographic provenance, designed Figure~\ref{fig:architecture}, and assisted with LaTeX manuscript preparation and typesetting.
+Both authors conceived the project, directed the research strategy and proof revisions, reviewed the mathematical arguments and theorem statements, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex was used to assist with proof exploration, case analysis, finite verification scripts, and the companion Lean~4 formalization; Google Gemini assisted with independent proof auditing, literature checks, and manuscript preparation.
 
 \begin{thebibliography}{99}
 

@@ -2,8 +2,8 @@
 
 **Authors:** Peiwei Wu, Qian Peng (corresponding author: `qianpeng@student.unimelb.edu.au`)  
 **Manuscript:** [`planar-total-coloring-d6.pdf`](planar-total-coloring-d6.pdf) (LaTeX source: [`planar-total-coloring-d6.tex`](planar-total-coloring-d6.tex))  
-**Zenodo record (v1.0.0):** [https://doi.org/10.5281/zenodo.24830338](https://doi.org/10.5281/zenodo.24830338)  
-**Citation:** Peiwei Wu and Qian Peng, *Total eight-coloring of planar graphs of maximum degree at most six*, v1.0.0, Zenodo (2026), https://doi.org/10.5281/zenodo.24830338.
+**Zenodo archive (all versions):** [https://doi.org/10.5281/zenodo.24830337](https://doi.org/10.5281/zenodo.24830337)  
+**Citation:** Peiwei Wu and Qian Peng, *Total eight-coloring of planar graphs of maximum degree at most six*, v1.0.1, Zenodo (2026), https://doi.org/10.5281/zenodo.24830337.
 
 ## Main result
 
@@ -16,7 +16,7 @@ Rather than inducting on a deleted vertex or imposing forbidden short-cycle hypo
 1. **Extremal partial six-edge-coloring and protected marks.** Take a proper partial $6$-edge-coloring maximizing, lexicographically, the number of colored edges and the six color-class sizes $|E_1|,\dots,|E_6|$, and minimizing the number of triangular selected alternating cycles. Reserving $S = \{1,2,3,4\}$ reduces $8$-total-colorability to finding compatible simultaneous rim rotations placing at most one protected mark per vertex and keeping each protected color class independent, after which the residual subcubic graph is edge-colored from vertex-induced lists.
 2. **Elimination of protected triangular defects.** On every odd cycle of length at least $5$, excluding $K_5$ and $K_{3,3}$-subdivisions yields a site with nonadjacent cyclic neighbors. Preparing all long rims sharing one active color before switching an escaping whole Kempe component eliminates every triangular rim carrying a protected color, so every protected rim has odd length at least $5$.
 3. **Minimal unmarkable subfamily and double-rim reductions.** In an inclusion-minimal unmarkable subfamily $\mathcal{A}$, double-protected rims are pairwise vertex-disjoint and isolated double rims retain at least two genuinely link-free sites in each complementary hue. Local virtual matchings, two-site disjunction requests, and at most two excluded single-option pairs per double rim (backed by exhaustive checks for all $1{,}023$ pentagon contact masks and $3{,}105$ dense $6$-site windows) reduce every double rim.
-4. **Unified pin-trace network and independent transversal.** All genuine links, virtual matchings, and requests assemble into a single four-pin matching with a conserved bipartition invariant over a conflict graph $J$ on single-rim options. Every independent transversal of $J$ extends to a simultaneous Boolean solution. Moreover, $\Delta(J) \le 3$ and every induced union of $r$ parts on $N$ vertices satisfies $2|E| \le 6N - 18r$, whence an $\F_2$ chain-complex filling argument yields the transversal and contradicts minimality of $\mathcal{A}$.
+4. **Unified pin-trace network and independent transversal.** All genuine links, virtual matchings, and requests assemble into a single four-pin matching with a conserved bipartition invariant over a conflict graph $J$ on single-rim options. Every independent transversal of $J$ extends to a simultaneous Boolean solution. Moreover, $\Delta(J) \le 3$ and every induced union of $r$ parts on $N$ vertices satisfies $2|E| \le 6N - 18r$, whence an $\mathbb{F}_2$ chain-complex filling argument yields the transversal and contradicts minimality of $\mathcal{A}$.
 
 ## Verification and reproduction
 
@@ -46,9 +46,7 @@ An optional adapter in `planarity/` (`PlaneRotation.lean`, `EightFromMaps.lean`,
 
 ## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng conceived the research, set the goal of an unconditional proof for planar graphs of maximum degree at most six, and drove the mathematical strategy across every major turning point: halting the fixed-radius local-recoloring approach after discovering arbitrary-radius frozen obstructions, pivoting to lexicographically ranked partial $6$-edge-colorings with four protected colors, proposing triangle-minimal schemes with simultaneous long-rim preparation prior to Kempe switching, and unifying genuine links, virtual matchings, and binary requests into a conserved-partition pin network over a subcubic conflict graph. Both authors audited the mathematical arguments, independently verified the Lean 4 theorem definitions and axiom boundaries, and take full responsibility for the paper.
-
-Under the authors' direction, OpenAI Codex assisted with exploratory case analysis, constructed the fixed-radius obstruction witnesses, implemented the finite Python verifiers, drafted intermediate proof notes, and implemented the Lean 4 formalization and replay scripts. Google Gemini independently audited the mathematical proof and Lean 4 theorem definitions, verified bibliographic provenance, designed Figure 1, and assisted with LaTeX manuscript preparation and typesetting.
+Both authors conceived the project, directed the research strategy and proof revisions, reviewed the mathematical arguments and theorem statements, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex was used to assist with proof exploration, case analysis, finite verification scripts, and the companion Lean 4 formalization; Google Gemini assisted with independent proof auditing, literature checks, and manuscript preparation.
 
 ## License
 
