@@ -1,6 +1,6 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
-Source set SHA-256 d919686c5c4ad1996f12e2327993506e1f5aa9589d048f4af3f65c9f7a7c2391
+Source set SHA-256 82be194acc20ee2bd83d6694add34ec2753fefc7c0bc49947dec8a2aa734fb60
 'PlanarTotal.DenseWindow.oneOfFour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.DenseWindow.hitsEveryCover' depends on axioms: [propext, Quot.sound]
 'PlanarTotal.DenseWindow.uncoveredRimEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,6 +42,11 @@ Source set SHA-256 d919686c5c4ad1996f12e2327993506e1f5aa9589d048f4af3f65c9f7a7c2
 'PlanarTotal.Closure.Chains.fillsOfDeleteExplode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.Closure.Lists.surplusOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.Closure.Lists.fromCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.totalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.totalChromaticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.subdivisionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.maxDegreeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.targetIffTextbook' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.RimRotation.realizeRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.SelectedRim.selectedRim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.ExteriorKempe.oddEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -55,6 +60,11 @@ Source set SHA-256 d919686c5c4ad1996f12e2327993506e1f5aa9589d048f4af3f65c9f7a7c2
 'PlanarTotal.Closure.Residual.eightFromListed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.Closure.FiveLinks.actualFiveSpokes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.Closure.FiveLinks.fullLinkTargetLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.Examples.branchDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.Examples.allPairs' depends on axioms: [propext, Quot.sound]
+'PlanarTotal.Closure.Audit.Examples.subdividedFiveScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.Examples.completeSixContains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.Examples.oneEdgeNeedsThree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.RotateBlank.rotateFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.RotateBlank.rotateBlank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.RotateBlank.rotateFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -199,6 +209,8 @@ Source set SHA-256 d919686c5c4ad1996f12e2327993506e1f5aa9589d048f4af3f65c9f7a7c2
 'PlanarTotal.EightTotal.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.EightTotal.firstTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarTotal.EightTotal.eightTotalOfFourColourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.eightOnTotalGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTotal.Closure.Audit.subdividedFiveTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Pentagon
 replaying PortSelection
 replaying MaximalKempe
@@ -215,77 +227,80 @@ replaying Closure.PentagonContacts
 replaying Closure.FiveLinks
 replaying CirclePorts
 replaying UtilityMinor
-replaying SelectedRim
 replaying RimRotation
+replaying Closure.Audit.TargetScope
 replaying Closure.ListPeeling
 replaying Closure.Explosion
-replaying Closure.ListCore
 replaying Closure.Carriers
 replaying Closure.GraphFilling
 replaying ExteriorKempe
-replaying Closure.Colourful
-replaying RotateBlank
+replaying SelectedRim
+replaying Closure.Audit.ScopeExamples
 replaying Closure.SpokeGeometry
 replaying Closure.ResidualPalette
-replaying ContactSpacing
-replaying DisjointRims
+replaying Closure.ListCore
 replaying Closure.FullDirections
 replaying Closure.CycleCore
-replaying Closure.PartDensity
-replaying BlankAssignments
+replaying Closure.Colourful
+replaying RotateBlank
 replaying Closure.RimLists
 replaying Closure.Transversal
-replaying Closure.OptionDirections
-replaying Closure.PureRim
+replaying ContactSpacing
+replaying DisjointRims
 replaying RankedFrames
 replaying Closure.LineRim
-replaying Closure.SelectionNetwork
-replaying Closure.ConnectedResidual
+replaying Closure.PartDensity
+replaying BlankAssignments
 replaying TrianglePivot
 replaying RetagRotation
-replaying Closure.Residual
-replaying GenuineLinks
+replaying Closure.OptionDirections
+replaying Closure.PureRim
 replaying TriangleIsolation
 replaying Closure.DoubleExclusions
-replaying Closure.MarkedPartial
-replaying KempeTransport
+replaying Closure.SelectionNetwork
+replaying Closure.ConnectedResidual
 replaying RimEscape
 replaying Closure.PhysicalOptions
-replaying LinkConcentration
-replaying Closure.RimContacts
+replaying Closure.Residual
+replaying GenuineLinks
 replaying Closure.TerminalRoutes
 replaying Closure.FullPentagon
-replaying Closure.PhysicalNetwork
-replaying Closure.Assembly
+replaying Closure.MarkedPartial
+replaying KempeTransport
 replaying PreparedRims
 replaying BalancedEscape
-replaying MarkedRotations
-replaying Closure.FamilyWindows
+replaying LinkConcentration
+replaying Closure.RimContacts
 replaying ProtectedTriangles
 replaying Closure.SingleFamily
-replaying SubfamilyMarks
-replaying Closure.WindowSelection
+replaying Closure.PhysicalNetwork
+replaying Closure.Assembly
 replaying Closure.FamilyPentagon
 replaying TriangleInsertion
-replaying Closure.PentagonSelection
-replaying Closure.WindowOccupancy
+replaying MarkedRotations
+replaying Closure.FamilyWindows
 replaying Closure.IncidenceTable
 replaying DoubleReinsertion
-replaying Closure.CanonicalSelection
-replaying DoubleContacts
+replaying SubfamilyMarks
+replaying Closure.WindowSelection
 replaying Closure.ActualIncidence
 replaying MinimalFamily
-replaying Closure.DoublePlan
-replaying CriticalFamily
+replaying Closure.PentagonSelection
+replaying Closure.WindowOccupancy
 replaying Closure.AuxiliaryPrograms
 replaying DoubleContactReduction
-replaying PhysicalReadout
-replaying Closure.DensePlan
+replaying Closure.CanonicalSelection
+replaying DoubleContacts
 replaying Closure.PentagonPlan
 replaying CriticalPrograms
-replaying Closure.PhysicalPins
-replaying CriticalSelection
+replaying Closure.DoublePlan
+replaying CriticalFamily
 replaying Closure.SparsePlan
 replaying Closure.SparseGap
+replaying PhysicalReadout
+replaying Closure.DensePlan
+replaying Closure.Audit.VerifiedConclusion
 replaying EightTotal
-Kernel replay passed for 89 local modules and 198 audited declarations.
+replaying Closure.PhysicalPins
+replaying CriticalSelection
+Kernel replay passed for 92 local modules and 210 audited declarations.
