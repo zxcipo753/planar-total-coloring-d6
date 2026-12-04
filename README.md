@@ -3,7 +3,7 @@
 **Authors:** Peiwei Wu, Qian Peng (corresponding author: `qianpeng@student.unimelb.edu.au`)  
 **Manuscript:** [`planar-total-coloring-d6.pdf`](planar-total-coloring-d6.pdf) (LaTeX source: [`planar-total-coloring-d6.tex`](planar-total-coloring-d6.tex))  
 **Zenodo archive (all versions):** [https://doi.org/10.5281/zenodo.24830337](https://doi.org/10.5281/zenodo.24830337)  
-**Citation:** Peiwei Wu and Qian Peng, *Total eight-coloring of planar graphs of maximum degree at most six*, v1.0.1, Zenodo (2026), https://doi.org/10.5281/zenodo.24830337.
+**Citation:** Peiwei Wu and Qian Peng, *Total eight-coloring of planar graphs of maximum degree at most six*, v1.0.2, Zenodo (2026), https://doi.org/10.5281/zenodo.24830337.
 
 ## Main result
 
@@ -33,7 +33,7 @@ This checks all $1{,}023$ nonempty pentagon contact masks ($892$ requiring $0$ e
 The main combinatorial theorem (`PlanarTotal.EightTotal.firstTarget` and `PlanarTotal.EightTotal.eightTotalOfFourColourable`) and the unconditional planar graph formulation (`PlanarTotal.planarEight` and `PlanarTotal.planarTotalChromaticNumber_le_eight`) are formally verified in Lean `4.35.0` against pinned Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, using only the standard axioms `propext`, `Classical.choice`, and `Quot.sound` (zero `sorry`, `admit`, custom `axiom`, or `native_decide`).
 
 - **Unified local proof & scope audit replay (`lean-verification.txt`):** 92 local modules (89 core + 3 audit), 210 audited declarations (including `targetIffTextbook` and `eightOnTotalGraph`), source-set SHA-256 `82be194acc20ee2bd83d6694add34ec2753fefc7c0bc49947dec8a2aa734fb60`.
-- **Unconditional plane-map replay (`planarity/verification.txt`, `planarity/upstream-verification.txt`):** connects `EightTotal.eightTotalOfFourColourable` to finite simple graphs with a genus-zero combinatorial rotation system, compiles all 821 upstream Four Color Theorem modules and 8 rotation-system modules from source (0 skipped/failed), and passes independent `leanchecker` kernel replay for `PlanarTotal.planarEight` and `PlanarTotal.planarTotalChromaticNumber_le_eight` with only `propext`, `Classical.choice`, and `Quot.sound`.
+- **Unconditional plane-map replay (`planarity/verification.txt`, `planarity/upstream-verification.txt`):** connects `EightTotal.eightTotalOfFourColourable` to finite simple graphs with a genus-zero combinatorial rotation system, compiles all 821 upstream Four Color Theorem modules and 8 rotation-system modules from source (0 skipped/failed), and passes independent `leanchecker` kernel replay for `PlanarTotal.planarEight` and `PlanarTotal.planarTotalChromaticNumber_le_eight` with only `propext`, `Classical.choice`, and `Quot.sound`. The pinned unmodified upstream source archives (`planarity/upstream-sources/fourcolor.tar.gz` and `planarity/upstream-sources/rotation.tar.gz`) are bundled directly in the repository and release archive for offline replay.
 - **Standalone five-spoke subdivision check (`paths-verification.txt`):** 382 nine-path $K_{3,3}$-subdivision witnesses across all 2,064 rooted layouts (`lean/Closure/verify_paths.py`).
 
 To reproduce the frozen core snapshot build, axiom audit, and independent `leanchecker` kernel replay:
@@ -42,7 +42,7 @@ To reproduce the frozen core snapshot build, axiom audit, and independent `leanc
 python3 -B verify_lean.py /path/to/built/mathlib4
 ```
 
-See [`planarity/README.md`](planarity/README.md) for reproducing the full unconditional plane-map replay including the upstream Four Color Theorem library. Exact release checksums are recorded in `release/v1.0.1/MANIFEST.sha256`.
+See [`planarity/README.md`](planarity/README.md) for reproducing the full unconditional plane-map replay including the upstream Four Color Theorem library. Exact release checksums are recorded in `release/v1.0.2/MANIFEST.sha256`.
 
 ## Author contributions and use of AI
 
