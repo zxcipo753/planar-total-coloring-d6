@@ -39,7 +39,7 @@
 \begin{abstract}
 We prove that every finite simple $4$-colorable graph $G$ with maximum degree $\Delta(G) \le 6$ and no subdivision of $K_{3,3}$ admits a proper total $8$-coloring. By the Four Color Theorem and Kuratowski's theorem, every finite simple planar graph of maximum degree at most six satisfies $\chi''(G) \le 8$. Together with the previously settled cases $\Delta \le 5$ and $\Delta \ge 7$, this resolves the Total Coloring Conjecture for all finite simple planar graphs.
 
-Rather than inducting on a deleted low-degree vertex, we work globally with an extremal partial $6$-edge-coloring and reserve four colors as protected marks on the odd alternating cycles of uncolored edges. After eliminating protected triangles by simultaneous Kempe preparation, we reduce the remaining cycle constraints to an independent transversal problem in a subcubic conflict graph and solve it by an $\F_2$ chain-complex filling argument.
+Rather than inducting on a deleted low-degree vertex, we work globally with an extremal partial $6$-edge-coloring in which each uncolored edge closes an even two-color alternating path into a rotatable odd cycle, and reserve four colors as protected marks. After eliminating protected triangles by simultaneous Kempe preparation, we reduce the remaining cycle constraints to an independent transversal problem in a subcubic conflict graph and solve it by an $\F_2$ chain-complex filling argument.
 \end{abstract}
 
 \smallskip
@@ -50,7 +50,7 @@ Rather than inducting on a deleted low-degree vertex, we work globally with an e
 
 A \emph{proper total $k$-coloring} of a finite simple graph $G = (V,E)$ assigns a color in $\{1,\dots,k\}$ to every vertex and every edge so that adjacent vertices, edges sharing an endpoint, and each edge together with its two endpoints receive pairwise distinct colors. The minimum such $k$ is the \emph{total chromatic number} $\chi''(G)$. If $V(G) \ne \varnothing$, a vertex of maximum degree and its incident edges mutually conflict, so $\chi''(G) \ge \Delta(G) + 1$. Independently, Behzad~\cite{Beh65} and Vizing (posed in 1964 and published in~\cite{Viz68}) formulated the Total Coloring Conjecture, asserting that $\chi''(G) \le \Delta(G) + 2$ for every finite simple graph $G$.
 
-For planar graphs, every maximum degree other than six has long been settled. For all graphs (planar or not), the bound $\chi''(G) \le \Delta(G)+2$ holds when $\Delta(G) \le 3$ (Rosenfeld~\cite{Ros71}, Vijayaditya~\cite{Vij71}) and when $\Delta(G) \le 5$ (Kostochka~\cite{Kos96}). For planar graphs of higher maximum degree, Borodin~\cite{Bor89} established the conjecture for $\Delta(G) \ge 9$, the case $\Delta(G) = 8$ was proved in~\cite{Yap96}, and Sanders and Zhao~\cite{SZ99} settled $\Delta(G) = 7$ by proving $\chi''(G) \le 9$ for every planar graph with $\Delta(G) \le 7$. Thus $\Delta(G) = 6$ has remained the single unresolved case of the conjecture for planar graphs.
+For planar graphs, every maximum degree other than six has long been settled. For all graphs (planar or not), the bound $\chi''(G) \le \Delta(G)+2$ holds when $\Delta(G) \le 3$ (Rosenfeld~\cite{Ros71}, Vijayaditya~\cite{Vij71}) and when $\Delta(G) \le 5$ (Kostochka~\cite{Kos96}). For planar graphs of higher maximum degree, Borodin~\cite{Bor89} established the conjecture for $\Delta(G) \ge 9$, the case $\Delta(G) = 8$ was proved in~\cite{Yap96}, and Sanders and Zhao~\cite{SZ99} settled $\Delta(G) = 7$ by proving $\chi''(G) \le 9$ for every planar graph with $\Delta(G) \le 7$. Thus $\Delta(G) = 6$ has remained the single unresolved case of the conjecture for planar graphs.\footnote{An unpublished preprint of Cahit~\cite{Cah07} claimed the general planar case, though subsequent literature~\cite{SFZ25,Zhu26,ZZX26} continues to treat $\Delta(G) = 6$ as open.}
 
 Previously established total $8$-coloring results for planar graphs of maximum degree six required additional structural assumptions. Su, Fang, and Zhu~\cite{SFZ25} proved $\chi''(G) \le 8$ under the exclusion of three specific subgraphs (a mushroom, a tent, and a cone); Zhu, Zhou, and Xu~\cite{ZZX26} obtained total $7$-colorings when prescribed $4$-cycles are forbidden; and Zhu~\cite{Zhu26} proved $\chi''(G) \le 8$ for all maximal planar graphs with $\Delta(G) \le 6$. Because triangulating an arbitrary plane graph can raise its maximum degree above six, the maximal planar theorem does not imply the general planar case~\cite{Zhu26}.
 
@@ -66,7 +66,7 @@ Every $4$-colorable graph is $K_5$-free. Applying the Four Color Theorem~\cite{R
 Every finite simple planar graph $G$ with $\Delta(G) \le 6$ satisfies $\chi''(G) \le 8$. Together with the known cases $\Delta \le 5$ and $\Delta \ge 7$, every finite simple planar graph satisfies the Total Coloring Conjecture.
 \end{corollary}
 
-The proof proceeds in six stages. Section~\ref{sec:marks} introduces ranked maximal partial $6$-edge-colorings and shows that compatible rotations of the associated odd alternating cycles (rims), placing at most one protected color from $S = \{1,2,3,4\}$ per vertex and keeping each protected color class independent, extend to a proper total $8$-coloring via a $4$-vertex-coloring and list edge-coloring of a subcubic residual graph (Proposition~\ref{prop:sufficiency}). Section~\ref{sec:triangles} minimizes the number of triangular rims among ranked maxima and eliminates every protected triangular rim by preparing longer rims before switching an escaping Kempe component (Theorem~\ref{thm:notri}). Section~\ref{sec:links} analyzes the geometry of genuine links between rims sharing a protected color and shows that in an inclusion-minimal unmarkable subfamily $\mathcal{A}$, double-protected rims are pairwise vertex-disjoint (Proposition~\ref{prop:disjoint-doubles}). Section~\ref{sec:doubles} reduces every double rim in $\mathcal{A}$ to local virtual constraints on free sites together with at most two forbidden pairs of single-rim options (Theorem~\ref{thm:two-exclusions}). Section~\ref{sec:network} assembles all genuine links, virtual matchings, and disjunction requests into a single four-pin matching whose traces define a conflict graph $J$ on single-rim options, showing that every independent transversal of $J$ extends to a compatible placement on $\mathcal{A}$ (Theorem~\ref{thm:solve-network}). Finally, Section~\ref{sec:transversal} proves $\Delta(J) \le 3$ and the union density bound $2|E| \le 6N - 18r$, constructs an independent transversal by an $\F_2$ chain-complex filling induction (Theorem~\ref{thm:transversal}), and completes the proof of Theorem~\ref{thm:main}.
+The proof proceeds in six stages. Section~\ref{sec:marks} introduces ranked maximal partial $6$-edge-colorings and shows that compatible rotations of the associated odd alternating cycles (rims), placing at most one protected color from $S = \{1,2,3,4\}$ per vertex and keeping each protected color class independent, extend to a proper total $8$-coloring via a $4$-vertex-coloring and list edge-coloring of a subcubic residual graph (Proposition~\ref{prop:sufficiency}). Section~\ref{sec:triangles} minimizes the number of triangular rims among ranked maxima and eliminates every protected triangular rim by preparing longer rims before switching an escaping Kempe component (Theorem~\ref{thm:notri}). Section~\ref{sec:links} analyzes the geometry of genuine links between rims sharing a protected color and shows that in an inclusion-minimal unmarkable subfamily $\mathcal{A}$, double-protected rims are pairwise vertex-disjoint (Proposition~\ref{prop:disjoint-doubles}). Section~\ref{sec:doubles} reduces every double rim in $\mathcal{A}$ to local virtual constraints on free sites together with at most two forbidden pairs of single-rim options (Theorem~\ref{thm:two-exclusions}). Section~\ref{sec:network} assembles all genuine links, virtual matchings, and disjunction requests into a single four-pin matching whose traces define a conflict graph $J$ on single-rim options, showing that every independent transversal of $J$ extends to a compatible placement on $\mathcal{A}$ (Theorem~\ref{thm:solve-network}). A key invariant controls how conflicts propagate through the pin network: four protected colors admit exactly three unordered partitions into pairs, every link and internal turn at a double-rim site preserves this partition, while the three directions of a single-rim option carry all three distinct partitions (Lemma~\ref{lem:pin-invariants}), preventing any propagation trace from joining two directions of the same option. Finally, Section~\ref{sec:transversal} proves $\Delta(J) \le 3$ and the union density bound $2|E| \le 6N - 18r$, constructs an independent transversal by an $\F_2$ chain-complex filling induction (Theorem~\ref{thm:transversal}), and completes the proof of Theorem~\ref{thm:main}.
 
 \section{Extremal partial six-edge-colorings and protected marks}\label{sec:marks}
 
@@ -451,6 +451,8 @@ Let $u = (U,x)$ be a single option with protected color $a \in S$. In each direc
 If $x$ lies on a double $D \in \mathcal{D}$, $D$ is unique by Proposition~\ref{prop:disjoint-doubles}. Its two protected colors block two directions of $S \setminus \{a\}$ from both genuine links and meeting singles, leaving at most $1$ ordinary conflict plus at most $2$ exclusions~(C2) from $D$, so $d_J(u) \le 3$. If $x$ lies on no double, $u$ receives no~(C2) exclusions and has at most $3$ ordinary conflicts.
 \end{proof}
 
+Since $\Delta(J) \le 3$, every $N$-vertex induced subgraph $H$ of $J$ already satisfies $3N - |E(H)| \ge \tfrac{3}{2}N$, which meets the target $9r$ whenever the $r$ parts have average size at least~$6$. Only $5$-cycles can fall short, and the geometric core of the next bound is that a pentagon avoiding doubles can sustain five incidences in one hue only by concentrating all five genuine links onto a single cycle of length at least~$11$ (Lemma~\ref{lem:annulus}(2)) or all five coincidences onto a single cycle of length at least~$7$, transferring the required excess from long cycles to pentagons.
+
 \begin{proposition}[Union density bound]\label{prop:density}
 For every nonempty subfamily $\mathcal{B} \subseteq \mathcal{S}$ of single cycles, letting $J_{\mathcal{B}}$ be the subgraph of $J$ induced by $\bigcup_{U \in \mathcal{B}} V_U$, $r = |\mathcal{B}|$, and $N = |V(J_{\mathcal{B}})|$, we have
 \begin{equation}\label{eq:density}
@@ -513,7 +515,11 @@ cancels $\{x,y\} * c$ over $\F_2$; because faces of $d$ avoid $T$, both $\{x\} *
 \end{proof}
 
 \begin{remark}
-When every part has size at least~$5$, Theorem~\ref{thm:transversal} can also be deduced from Haxell and Wdowinski~\cite[Theorems~7, 8, and~14]{HW23}; the $\F_2$ chain-complex argument above is self-contained and yields the transversal directly.
+Theorem~\ref{thm:transversal} can also be deduced for arbitrary nonempty part sizes from Haxell and Wdowinski~\cite[Theorems~7 and~8]{HW23}, using their graph parameter $\eta(H) = \operatorname{conn}(I(H)) + 2$: for any nonempty $\mathcal{B} \subseteq \mathcal{S}$ with $r = |\mathcal{B}|$, let $H = J_{\mathcal{B}}$ have $n$ vertices, $e$ edges, and maximum degree $d \le 3$. If $d = 0$, the independence complex $I(H)$ is a simplex; if $1 \le d \le 3$ and $\eta(H) \le k := r - 1$, then \cite[Theorem~8]{HW23} and handshaking give $dn - d^2k \le e \le dn/2$, hence $n \le 2dk$ and
+\[
+  3n - e \le (3 - d)n + d^2k \le (6d - d^2)k \le 9(r - 1),
+\]
+contradicting $P(H) \ge 9r$. Thus $\eta(J_{\mathcal{B}}) \ge r$ for all nonempty $\mathcal{B}$, and \cite[Theorem~7]{HW23} yields an independent transversal. The $\F_2$ chain-complex argument above is self-contained and constructs the transversal directly.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:planar}]
@@ -521,7 +527,7 @@ Let $G$ be a finite simple $4$-colorable graph with $\Delta(G) \le 6$ containing
 
 If $\mathcal{F}$ had no compatible placement satisfying~(M1)--(M2), let $\mathcal{A} \subseteq \mathcal{F}$ be an inclusion-minimal unmarkable subfamily. Every member of $\mathcal{A}$ is protected (length $\ge 5$), and by Proposition~\ref{prop:disjoint-doubles} doubles in $\mathcal{A}$ are pairwise vertex-disjoint. Applying Theorem~\ref{thm:two-exclusions} to each double yields the pin network and conflict graph $J$ on the options of the single cycles in $\mathcal{S} \subseteq \mathcal{A}$ of Section~\ref{sec:network}. By Lemma~\ref{lem:delta3} and Proposition~\ref{prop:density}, $\Delta(J) \le 3$ and $P(J_{\mathcal{B}}) \ge 9|\mathcal{B}|$ for every nonempty $\mathcal{B} \subseteq \mathcal{S}$. Thus $J$ admits an independent transversal $I$ (trivially if $\mathcal{S} = \varnothing$, and by Theorem~\ref{thm:transversal} otherwise). By Theorem~\ref{thm:solve-network}, $I$ extends to a compatible placement on $\mathcal{A}$, contradicting minimality.
 
-Hence $\mathcal{F}$ admits a compatible placement, and Proposition~\ref{prop:sufficiency} produces a proper total $8$-coloring of $G$, proving Theorem~\ref{thm:main}. Corollary~\ref{cor:planar} follows immediately from Theorem~\ref{thm:main}, the Four Color Theorem~\cite{RSST97}, Kuratowski's theorem~\cite{Kur30}, and the settled cases $\Delta \le 5$~\cite{Kos96}, $\Delta = 7$~\cite{SZ99}, and \mbox{$\Delta \ge 8$~\cite{Bor89,Yap96}}.
+Hence $\mathcal{F}$ admits a compatible placement, and Proposition~\ref{prop:sufficiency} produces a proper total $8$-coloring of $G$, proving Theorem~\ref{thm:main}. Corollary~\ref{cor:planar} follows immediately from Theorem~\ref{thm:main}, the Four Color Theorem~\cite{RSST97}, Kuratowski's theorem~\cite{Kur30}, and the settled cases $\Delta \le 5$~\cite{Kos96}, $\Delta = 7$~\cite{SZ99}, and $\Delta \ge 8$~\mbox{\cite{Bor89,Yap96}}.
 \end{proof}
 
 \section*{Companion files}
@@ -532,7 +538,7 @@ The standalone Python script \texttt{verify\_marking.py} checking the finite cas
 
 Both authors conceived the project, directed the research strategy and proof revisions, reviewed the mathematical arguments and theorem statements, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex was used to assist with proof exploration, case analysis, finite verification scripts, and the companion Lean~4 formalization; Google Gemini assisted with independent proof auditing, literature checks, and manuscript preparation.
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1.5pt}
 
 \bibitem{Beh65}
 M.~Behzad,
@@ -543,6 +549,11 @@ Ph.D.\ thesis, Michigan State University, 1965.
 O.~V. Borodin,
 On the total coloring of planar graphs,
 \emph{J.\ Reine Angew.\ Math.} \textbf{394} (1989), 180--185.
+
+\bibitem{Cah07}
+I.~Cahit,
+A unified spiral chain coloring algorithm for planar graphs,
+preprint (2007), \arxivref{0710.2066}.
 
 \bibitem{HW23}
 P.~Haxell and R.~Wdowinski,

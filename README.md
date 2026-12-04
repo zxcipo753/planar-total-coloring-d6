@@ -3,7 +3,7 @@
 **Authors:** Peiwei Wu, Qian Peng (corresponding author: `qianpeng@student.unimelb.edu.au`)  
 **Manuscript:** [`planar-total-coloring-d6.pdf`](planar-total-coloring-d6.pdf) (LaTeX source: [`planar-total-coloring-d6.tex`](planar-total-coloring-d6.tex))  
 **Zenodo archive (all versions):** [https://doi.org/10.5281/zenodo.24830337](https://doi.org/10.5281/zenodo.24830337)  
-**Citation:** Peiwei Wu and Qian Peng, *Total eight-coloring of planar graphs of maximum degree at most six*, v1.0.2, Zenodo (2026), https://doi.org/10.5281/zenodo.24830337.
+**Citation:** Peiwei Wu and Qian Peng, *Total eight-coloring of planar graphs of maximum degree at most six*, v1.0.3, Zenodo (2026), https://doi.org/10.5281/zenodo.24830337.
 
 ## Main result
 
@@ -42,7 +42,7 @@ To reproduce the frozen core snapshot build, axiom audit, and independent `leanc
 python3 -B verify_lean.py /path/to/built/mathlib4
 ```
 
-See [`planarity/README.md`](planarity/README.md) for reproducing the full unconditional plane-map replay including the upstream Four Color Theorem library. Exact release checksums are recorded in `release/v1.0.2/MANIFEST.sha256`.
+See [`planarity/README.md`](planarity/README.md) for reproducing the full unconditional plane-map replay including the upstream Four Color Theorem library. Exact release checksums are recorded in `release/v1.0.3/MANIFEST.sha256`.
 
 ## Author contributions and use of AI
 

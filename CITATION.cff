@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript or its Lean 4 formalization, please cite it as below."
 title: "Total eight-coloring of planar graphs of maximum degree at most six"
 type: article
-version: "1.0.2"
+version: "1.0.3"
 doi: "10.5281/zenodo.24830337"
 date-released: "2026-12-05"
 authors:
